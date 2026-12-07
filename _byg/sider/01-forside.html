@@ -1,0 +1,211 @@
+---
+titel: Nordagent · AI-rådgivning og AI-systemer til danske virksomheder
+beskrivelse: Nordagent hjælper danske virksomheder i gang med AI og bygger systemer, der klarer det gentagne arbejde. I godkender, data behandles i EU, og I får en pris, før vi går i gang.
+sti: /
+menu: forside
+prioritet: 1.0
+---
+<span id="top"></span>
+
+<!-- HERO -->
+<section class="hero" aria-labelledby="h1">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Dansk AI-partner</span>
+      <h1 id="h1">Vi hjælper jer i gang med AI og bygger systemerne, der <span class="em">klarer arbejdet.</span></h1>
+      <p class="lead">Nordagent rådgiver virksomheder om AI og bygger systemer, der passer til den måde, I arbejder på. I bestemmer tempoet, og I godkender, før noget bliver sendt eller bogført.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="/systemer/"><span>Se systemerne</span><svg class="arr" width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-ghost" href="/kontakt/">Tag en snak</a>
+      </div>
+      <p class="small">I godkender · Data behandles i EU · Pris, før vi går i gang</p>
+    </div>
+
+    <figure class="stage on-dark done" id="stage" aria-labelledby="stage-cap">
+      <div class="stage-top">
+        <div class="status"><span class="led" aria-hidden="true"></span><span id="stage-status">Godkendt af en medarbejder</span></div>
+        <div class="stage-ctl">
+          <span class="stage-count" id="stage-count">Trin 5 af 5</span>
+          <button class="iconbtn" id="stage-toggle" type="button" aria-label="Sæt animationen på pause">
+            <svg class="i-pause" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="2.5" y="2" width="3.2" height="10" rx="1" fill="currentColor"/><rect x="8.3" y="2" width="3.2" height="10" rx="1" fill="currentColor"/></svg>
+            <svg class="i-play" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3.5 2.3v9.4c0 .5.5.8.9.5l7.8-4.7c.4-.2.4-.8 0-1L4.4 1.8c-.4-.3-.9 0-.9.5z" fill="currentColor"/></svg>
+          </button>
+        </div>
+      </div>
+      <ol class="rail" id="stage-rail" aria-hidden="true"><li class="done"></li><li class="done"></li><li class="done"></li><li class="done"></li><li class="done"></li></ol>
+      <ol class="sr">
+        <li>En faktura lander i Outlook</li>
+        <li>AI-agenten læser fakturaen</li>
+        <li>Den finder leverandør, beløb og fakturadato</li>
+        <li>Den sender oplysningerne til økonomisystemet</li>
+        <li>En medarbejder godkender</li>
+      </ol>
+      <div class="pipe" aria-hidden="true">
+        <div class="stn" data-stn="1">
+          <div class="stn-h"><span class="stn-n"><svg width="16" height="16"><use href="#i-mail"/></svg>Outlook</span><span class="pill" id="pill-1">Læst</span></div>
+          <div class="stn-b">
+            <div class="wait">Ingen ny post</div>
+            <div class="mrow" data-from="1"><span class="un"></span><div><b>Eksempel A/S</b><span class="sj">Faktura for november</span></div><span class="tag">faktura.pdf</span></div>
+          </div>
+        </div>
+        <div class="link on"></div>
+        <div class="stn" data-stn="2">
+          <div class="stn-h"><span class="stn-n"><svg width="16" height="16"><use href="#i-agent"/></svg><span>AI-agent</span></span><span class="pill" id="pill-2">3 oplysninger fundet</span></div>
+          <div class="stn-b">
+            <div class="wait">Venter på en faktura</div>
+            <div class="read">
+              <div class="doc" data-from="2">
+                <div class="scan"></div>
+                <div class="doc-h"><span>Faktura</span><small>nr. 2041</small></div>
+                <p data-from="3">Eksempel A/S</p>
+                <i></i>
+                <p data-from="3">4.250,00 kr.</p>
+                <i class="s"></i>
+                <p data-from="3">12.11.2026</p>
+              </div>
+              <dl class="found">
+                <div class="fd" data-from="3"><dt>Leverandør</dt><dd>Eksempel A/S</dd></div>
+                <div class="fd" data-from="3"><dt>Beløb</dt><dd>4.250,00 kr.</dd></div>
+                <div class="fd" data-from="3"><dt>Dato</dt><dd>12.11.2026</dd></div>
+              </dl>
+            </div>
+          </div>
+        </div>
+        <div class="link on"></div>
+        <div class="stn" data-stn="3">
+          <div class="stn-h"><span class="stn-n"><svg width="16" height="16"><use href="#i-ledger"/></svg><span>Økonomisystem</span></span><span class="pill" id="pill-3">Godkendt</span></div>
+          <div class="stn-b">
+            <div class="wait">Venter på oplysninger</div>
+            <div class="draft-in" data-from="4">
+              <div><div class="t">Udkast til bogføring</div><div class="v">Eksempel A/S · 4.250,00 kr.</div></div>
+              <span class="ok yes" id="stage-ok"><svg width="14" height="14"><use href="#i-check"/></svg><span class="l-done">Godkendt</span><span class="l-wait">Godkend</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <figcaption class="stage-foot" id="stage-cap">Sådan kan en arbejdsgang se ud. Illustration med opdigtede data.</figcaption>
+    </figure>
+  </div>
+  <div class="chips" aria-label="Eksempler på systemer, vi kan koble os på">
+    <div class="wrap">
+      <span class="t">Kan kobles til fx:</span>
+      <span class="chip">e-conomic</span><span class="chip">Dinero</span><span class="chip">Billy</span><span class="chip">Outlook</span><span class="chip">Microsoft 365</span><span class="chip">Google Workspace</span><span class="chip">HubSpot</span><span class="chip">jeres CRM</span>
+    </div>
+  </div>
+</section>
+
+<!-- MISSION OG VISION -->
+<section class="tone" aria-labelledby="h-mv">
+  <div class="wrap">
+    <h2 class="sr" id="h-mv">Mission og vision</h2>
+    <div class="mv" data-rv>
+      <div>
+        <span class="eyebrow">Vores mission</span>
+        <p class="mission">Vi hjælper danske virksomheder med at bruge AI på en tryg måde, der passer til netop deres forretning. Vi rådgiver, når I skal i gang, og vi bygger systemerne, når I er klar til at lade AI klare arbejdet.</p>
+      </div>
+      <div class="vision">
+        <span class="eyebrow">Vores vision</span>
+        <p>At blive Danmarks største AI-partner.</p>
+        <a href="/om-os/">Mere om Nordagent</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TO MÅDER -->
+<section aria-labelledby="h-ways">
+  <div class="wrap">
+    <div class="head" data-rv>
+      <h2 id="h-ways">Vi hjælper på to måder.</h2>
+      <p class="intro muted">Nogle virksomheder vil i gang med de AI-værktøjer, de allerede betaler for. Andre vil have et system, der tager en hel opgave. Vi kan begge dele, og mange starter med det første.</p>
+    </div>
+    <div class="ways" data-rv="list">
+      <article class="way">
+        <span class="eyebrow">Rådgivning</span>
+        <h3>Kom godt i gang med AI</h3>
+        <p>Vi hjælper jer med at vælge og sætte AI-værktøjerne op, så de bliver brugt rigtigt og trygt i hverdagen.</p>
+        <ul>
+          <li><svg width="16" height="16" aria-hidden="true"><use href="#i-check"/></svg><span>Valg og opsætning af ChatGPT, Claude, Copilot eller Gemini</span></li>
+          <li><svg width="16" height="16" aria-hidden="true"><use href="#i-check"/></svg><span>En AI-politik og træning af medarbejderne</span></li>
+          <li><svg width="16" height="16" aria-hidden="true"><use href="#i-check"/></svg><span>Hjælp til reglerne i EU's AI-forordning</span></li>
+        </ul>
+        <a class="btn btn-ghost" href="/raadgivning/"><span>Se rådgivningen</span><svg class="arr" width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </article>
+      <article class="way dk on-dark">
+        <span class="eyebrow">Systemer</span>
+        <h3>Systemer, der klarer arbejdet</h3>
+        <p>Vi bygger AI-agenter og automatiske arbejdsgange, der tager de gentagne opgaver i jeres systemer.</p>
+        <ul>
+          <li><svg width="16" height="16" aria-hidden="true"><use href="#i-check"/></svg><span>Færdige systemer, vi hurtigt kan sætte op hos jer</span></li>
+          <li><svg width="16" height="16" aria-hidden="true"><use href="#i-check"/></svg><span>Skræddersyede systemer bygget efter jeres arbejdsgange</span></li>
+          <li><svg width="16" height="16" aria-hidden="true"><use href="#i-check"/></svg><span>Hos os på servere i EU eller i jeres Microsoft 365 eller Google</span></li>
+        </ul>
+        <a class="btn btn-light" href="/systemer/"><span>Se systemerne</span><svg class="arr" width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- UDVALG FRA KATALOGET -->
+<section class="tone" aria-labelledby="h-kat">
+  <div class="wrap">
+    <div class="head" data-rv>
+      <h2 id="h-kat">Nogle af de systemer, vi bygger</h2>
+      <p class="intro muted">Kataloget har {{ANTAL}} systemer inden for salg, økonomi, administration og rekruttering. Hvert system kan sættes op i en standardudgave eller skræddersys til jer.</p>
+    </div>
+    {{UDVALG}}
+    <div class="actions-row" data-rv>
+      <a class="btn btn-primary" href="/systemer/"><span>Se hele kataloget</span><svg class="arr" width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="btn btn-ghost" href="/kontakt/?emne=Et%20skr%C3%A6ddersyet%20system">Få et system skræddersyet</a>
+    </div>
+  </div>
+</section>
+
+<!-- HVORFOR NORDAGENT -->
+<section aria-labelledby="h-why">
+  <div class="wrap">
+    <div class="head" data-rv>
+      <h2 id="h-why">Derfor kan I trygt gå i gang med os.</h2>
+      <p class="intro muted">AI er nyt for de fleste. Derfor arbejder vi efter nogle faste principper, som I kan holde os op på.</p>
+    </div>
+    <ul class="reasons" data-rv="list">
+      <li><span class="ic"><svg width="20" height="20" aria-hidden="true"><use href="#i-person"/></svg></span><h3>I godkender</h3><p>Agenten gør arbejdet, og en medarbejder godkender, før noget bliver sendt eller bogført. Alt bliver skrevet i en log.</p></li>
+      <li><span class="ic"><svg width="20" height="20" aria-hidden="true"><use href="#i-pin"/></svg></span><h3>Data bliver i EU</h3><p>Vores servere står i Tyskland, og AI-behandlingen sker i EU. Vi sender kun de oplysninger til AI-modellen, som opgaven kræver.</p></li>
+      <li><span class="ic"><svg width="20" height="20" aria-hidden="true"><use href="#i-tag"/></svg></span><h3>Pris, før vi går i gang</h3><p>Først finder vi sammen ud af, hvad der skal laves. Derefter får I en pris, inden vi begynder.</p></li>
+      <li><span class="ic"><svg width="20" height="20" aria-hidden="true"><use href="#i-chat"/></svg></span><h3>Ærlige svar</h3><p>Nogle opgaver kan det ikke betale sig at automatisere. Det siger vi, før I har brugt penge på det.</p></li>
+      <li><span class="ic"><svg width="20" height="20" aria-hidden="true"><use href="#i-plug"/></svg></span><h3>Bygget til jeres systemer</h3><p>Vi kobler os på de systemer, I allerede har, eller bygger i jeres Microsoft 365 eller Google. I er ikke bundet til os.</p></li>
+      <li><span class="ic"><svg width="20" height="20" aria-hidden="true"><use href="#i-loop"/></svg></span><h3>Vi bruger det selv</h3><p>Vi er vores egen første kunde. Det, vi anbefaler jer, har vi først prøvet på os selv.</p></li>
+    </ul>
+    <div class="actions-row" data-rv>
+      <a class="btn btn-ghost" href="/tryghed/"><span>Læs om tryghed og data</span><svg class="arr" width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- PROCES -->
+<section class="tone" aria-labelledby="h-proc">
+  <div class="wrap">
+    <div class="head" data-rv>
+      <h2 id="h-proc">Sådan foregår et forløb med os.</h2>
+    </div>
+    <ol class="proc" data-rv="list">
+      <li><div class="n" aria-hidden="true">1</div><h3>Vi tager en snak</h3><p>Vi finder ud af, hvor I står med AI, og hvilke opgaver der tager tid hos jer.</p></li>
+      <li><div class="n" aria-hidden="true">2</div><h3>I får en plan og en pris</h3><p>Vi foreslår, hvor I skal starte, og I får en pris, før vi går i gang.</p></li>
+      <li><div class="n" aria-hidden="true">3</div><h3>Vi sætter det op</h3><p>Vi rådgiver, træner eller bygger systemet og kobler det til jeres værktøjer.</p></li>
+      <li><div class="n" aria-hidden="true">4</div><h3>Vi følger op</h3><p>Vi ser, hvordan det fungerer i hverdagen, og retter det til.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- KONTAKT -->
+<section id="kontakt" aria-labelledby="h-c">
+  <div class="wrap">
+    <div class="band on-dark" data-rv style="margin-top:0">
+      <div>
+        <h2 id="h-c" style="font-size:clamp(1.6rem,2.8vw,2.2rem)">Hvor vil I gerne starte?</h2>
+        <p>Fortæl os kort, hvad I gerne vil have hjælp til. Vi svarer på mail og foreslår en snak. Den første vurdering er gratis.</p>
+      </div>
+      <a class="btn btn-light" href="/kontakt/"><span>Tag en snak</span><svg class="arr" width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</section>

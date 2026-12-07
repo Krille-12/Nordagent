@@ -1,0 +1,84 @@
+---
+titel: Kontakt Nordagent · Tag en snak om AI
+beskrivelse: Fortæl Nordagent, hvad I gerne vil have hjælp til med AI. Vi svarer på mail og foreslår en kort snak. Den første vurdering er gratis.
+sti: /kontakt/
+menu: kontakt
+prioritet: 0.8
+faq: ja
+---
+<section id="kontakt" class="cta on-dark" aria-labelledby="h-c" style="padding-top:clamp(48px,7vw,96px)">
+    <div class="wrap">
+    <div>
+      <span class="eyebrow">Kontakt</span>
+      <h1 id="h-c" style="font-size:clamp(2rem,4.2vw,3.1rem)">Hvad kan vi hjælpe jer med?</h1>
+      <p class="lead">Fortæl os, hvor I står med AI, eller hvilken opgave der tager tid hos jer. Så finder vi ud af, hvordan vi kan hjælpe.</p>
+      <ol class="next">
+        <li><span>I skriver et par linjer om, hvad I gerne vil have hjælp til.</span></li>
+        <li><span>Vi svarer på mail og foreslår en kort snak.</span></li>
+        <li><span>I får en ærlig vurdering og en pris, før vi går i gang. Vurderingen er gratis og uforpligtende.</span></li>
+      </ol>
+      <p class="alt"><span>Hellere en almindelig mail?</span> <a href="mailto:kontakt@nordagent.dk">kontakt@nordagent.dk</a></p>
+    </div>
+    <!--
+      KONTAKTFORMULAR
+      Sitet er statisk og har ingen backend. Derfor:
+      - Når data-endpoint er tomt, laver formularen en færdig e-mail til kontakt@nordagent.dk med felterne udfyldt.
+      - Når data-endpoint indeholder en adresse, sendes felterne dertil med POST (FormData), og der vises kvittering eller fejl.
+      For at aktivere direkte afsendelse: indsæt adressen på jeres modtager (fx en n8n-webhook eller en formular-tjeneste) i data-endpoint.
+      Modtageren skal svare med status 2xx og tillade forespørgsler fra https://nordagent.dk (CORS).
+    -->
+    <form class="form" id="contact-form" data-endpoint="" action="mailto:kontakt@nordagent.dk" method="post" enctype="text/plain">
+      <div class="fstatus" id="form-status" tabindex="-1"></div>
+      <div class="ffields">
+        <div class="fgrid">
+          <div class="field" data-f="name">
+            <label for="f-name">Navn</label>
+            <input id="f-name" name="navn" type="text" autocomplete="name" required maxlength="80" aria-describedby="e-name">
+            <p class="msg" id="e-name" role="alert"></p>
+          </div>
+          <div class="field" data-f="company">
+            <label for="f-company"><span>Virksomhed</span> <span class="opt">(valgfrit)</span></label>
+            <input id="f-company" name="virksomhed" type="text" autocomplete="organization" maxlength="80">
+          </div>
+        </div>
+        <div class="field" data-f="email">
+          <label for="f-email">E-mail</label>
+          <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="120" aria-describedby="e-email">
+          <p class="msg" id="e-email" role="alert"></p>
+        </div>
+        <div class="field" data-f="task">
+          <label for="f-task">Hvad kan vi hjælpe med?</label>
+          <input id="f-task" name="opgave" type="text" required maxlength="140" placeholder="Fx leadgenerering eller at komme i gang med Copilot" aria-describedby="e-task">
+          <p class="msg" id="e-task" role="alert"></p>
+        </div>
+        <div class="field" data-f="more">
+          <label for="f-more"><span>Uddyb gerne</span> <span class="opt">(valgfrit)</span></label>
+          <textarea id="f-more" name="beskrivelse" maxlength="1200" rows="4"></textarea>
+        </div>
+        <div class="hp" aria-hidden="true"><label for="f-web">Udfyld ikke dette felt</label><input id="f-web" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+        <div class="send">
+          <button class="btn btn-primary" type="submit" id="form-send">Send besked</button>
+          <p class="hint" id="form-hint"></p>
+        </div>
+        <p class="legal">Vi bruger kun oplysningerne til at svare jer. Læs vores <a href="/privatlivspolitik.html">privatlivspolitik</a>.</p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section id="faq" class="faq" aria-labelledby="h-f">
+  <div class="wrap">
+    <div class="head" data-rv>
+      <h2 id="h-f">Spørgsmål, vi ofte får</h2>
+    </div>
+    <div class="list" data-rv>
+      <details><summary>Hvad hvis agenten laver fejl?</summary><p>Vi sætter agenten op, så den gør arbejdet, og I godkender, før noget bliver sendt eller bogført. Sådan fortsætter det, til I stoler på den. Alt bliver skrevet i en log, så I kan se, hvad den har gjort og hvorfor.</p></details>
+      <details><summary>Hvad med GDPR og vores data?</summary><p>Serverne står i Tyskland, og AI-behandlingen sker i AWS' EU-regioner. Vi indgår en databehandleraftale med jer og sender kun de oplysninger til AI-modellen, som opgaven kræver. Vi bruger kun jeres data til jeres egen løsning.</p></details>
+      <details><summary>Vi bruger allerede ChatGPT eller Copilot. Er det ikke nok?</summary><p>Det er en god start, og til nogle opgaver er det nok. Men så længe en medarbejder skal kopiere tekst ind og ud, ligger arbejdet der stadig. En automatisering henter og afleverer selv oplysningerne i jeres systemer, så ingen skal kopiere.</p></details>
+      <details><summary>Hvor lang tid tager det?</summary><p>Vi begynder med én lille opgave, som I kan mærke i hverdagen. En opsætning tager nogle dage, og den første arbejdsgang tager typisk få uger.</p></details>
+      <details><summary>Hvad koster det?</summary><p>Det afhænger af, hvor stort projektet er. Først finder vi sammen ud af, hvad der skal bygges. Derefter får I en pris, inden vi går i gang.</p></details>
+      <details><summary>Kan I også hjælpe, hvis vi bare vil i gang med Copilot eller ChatGPT?</summary><p>Ja. Mange starter dér. Vi hjælper med at vælge værktøj, sætte det rigtigt op, skrive en AI-politik og træne medarbejderne. Læs mere under Rådgivning.</p></details>
+      <details><summary>Skal systemet køre hos jer eller hos os?</summary><p>Begge dele kan lade sig gøre. Vi kan bygge og drive systemet på vores servere i EU, hvilket giver den løsning, der passer bedst til jer. Eller vi kan bygge det i jeres eget Microsoft 365 eller Google Workspace.</p></details>
+    </div>
+  </div>
+</section>

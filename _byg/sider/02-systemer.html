@@ -1,0 +1,74 @@
+---
+titel: Systemer · AI-agenter og automatisering fra Nordagent
+beskrivelse: Katalog over de AI-systemer, Nordagent bygger til danske virksomheder: leadgenerering, fakturabehandling, kundeonboarding, rekruttering og flere. Standard eller skræddersyet.
+sti: /systemer/
+menu: systemer
+prioritet: 0.9
+---
+<section class="phero" aria-labelledby="h1">
+  <div class="wrap">
+    <span class="eyebrow">Systemkatalog</span>
+    <h1 id="h1">Systemer, vi kan bygge til jer</h1>
+    <p class="lead">Her er nogle af de systemer, vi bygger. Hvert system kan sættes hurtigt op i en standardudgave eller skræddersys til den måde, I arbejder på. Kan I ikke finde det, I leder efter, så spørg os.</p>
+    <nav class="areanav" aria-label="Områder">{{OMRAADE_NAV}}</nav>
+  </div>
+</section>
+
+<section aria-label="Katalog">
+  <div class="wrap">
+{{KATALOG}}
+    <div class="band on-dark" data-rv>
+      <div>
+        <h2 style="font-size:clamp(1.4rem,2.3vw,1.8rem)">Har I en opgave, der ikke står her?</h2>
+        <p>Listen er eksempler. Fortæl os om opgaven, så vurderer vi, om vi kan bygge et system til den.</p>
+      </div>
+      <a class="btn btn-light" href="/kontakt/?emne=Et%20skr%C3%A6ddersyet%20system"><span>Få et system skræddersyet</span><svg class="arr" width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<section id="demo" class="demo on-dark" aria-labelledby="h-demo">
+  <div class="wrap">
+    <div class="head" data-rv>
+      <h2 id="h-demo">Se, hvordan en AI-agent arbejder.</h2>
+      <p class="intro">Vælg en opgave, og tryk start. Så udfører AI-agenten den, mens I ser med.</p>
+    </div>
+    <div data-rv>
+      <div class="tabs" role="tablist" aria-labelledby="h-demo" id="demo-tabs">
+        <button class="tab" role="tab" type="button" id="tab-0" aria-controls="demo-panel" aria-selected="true">Behandle en faktura</button>
+        <button class="tab" role="tab" type="button" id="tab-1" aria-controls="demo-panel" aria-selected="false" tabindex="-1">Besvare en kundehenvendelse</button>
+        <button class="tab" role="tab" type="button" id="tab-2" aria-controls="demo-panel" aria-selected="false" tabindex="-1">Undersøge nye leads</button>
+      </div>
+      <div class="dm" role="tabpanel" id="demo-panel" aria-labelledby="tab-0">
+        <div>
+          <div class="task">
+            <div class="task-h"><span>Opgaven</span><span id="demo-where"></span></div>
+            <div class="inc" id="demo-in"></div>
+            <button class="btn btn-gold" type="button" id="demo-start">Start AI-agenten</button>
+          </div>
+          <ol class="dm-steps" id="demo-steps" aria-label="Trin"></ol>
+        </div>
+        <div class="screen" id="demo-screen">
+          <div class="screen-top">
+            <div class="status" role="status"><span class="led" aria-hidden="true"></span><span id="demo-status"></span></div>
+            <span class="sysb"><span id="demo-sysl"></span> <b id="demo-sys"></b></span>
+            <span class="sim">Simulation</span>
+          </div>
+          <div class="screen-body">
+            <div class="pane">
+              <h3>Aktivitetslog</h3>
+              <ol class="log" id="demo-log" role="log" aria-live="polite"></ol>
+            </div>
+            <div class="pane">
+              <h3>Fundne oplysninger</h3>
+              <dl class="data" id="demo-data"></dl>
+            </div>
+          </div>
+          <div class="screen-foot" id="demo-foot"></div>
+        </div>
+      </div>
+      <p class="demo-note">Simulation med opdigtede data. Demonstrationen er ikke forbundet til rigtige virksomhedssystemer.</p>
+      <noscript><p class="demo-note">Demonstrationen kræver JavaScript. Forløbet er: AI-agenten læser, finder oplysningerne, lægger et udkast klar, og en medarbejder godkender.</p></noscript>
+    </div>
+  </div>
+</section>

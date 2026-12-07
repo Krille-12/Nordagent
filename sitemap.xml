@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:xhtml="http://www.w3.org/1999/xhtml">
-  <url>
-    <loc>https://nordagent.dk</loc>
-    <xhtml:link rel="alternate" hreflang="da" href="https://nordagent.dk" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://nordagent.dk?lang=en" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://nordagent.dk" />
-    <lastmod>2026-11-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://nordagent.dk/privatlivspolitik.html</loc>
-    <lastmod>2026-11-18</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.2</priority>
-  </url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://nordagent.dk</loc><lastmod>2026-12-07</lastmod><priority>1.0</priority></url>
+  <url><loc>https://nordagent.dk/systemer/</loc><lastmod>2026-12-07</lastmod><priority>0.9</priority></url>
+  <url><loc>https://nordagent.dk/raadgivning/</loc><lastmod>2026-12-07</lastmod><priority>0.8</priority></url>
+  <url><loc>https://nordagent.dk/tryghed/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://nordagent.dk/om-os/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://nordagent.dk/kontakt/</loc><lastmod>2026-12-07</lastmod><priority>0.8</priority></url>
+  <url><loc>https://nordagent.dk/privatlivspolitik.html</loc><lastmod>2026-12-07</lastmod><priority>0.2</priority></url>
+  <url><loc>https://nordagent.dk/systemer/leadgenerering/</loc><lastmod>2026-12-07</lastmod><priority>0.6</priority></url>
+  <url><loc>https://nordagent.dk/systemer/crm-opdatering/</loc><lastmod>2026-12-07</lastmod><priority>0.6</priority></url>
+  <url><loc>https://nordagent.dk/systemer/moedebooking/</loc><lastmod>2026-12-07</lastmod><priority>0.6</priority></url>
+  <url><loc>https://nordagent.dk/systemer/fakturabehandling/</loc><lastmod>2026-12-07</lastmod><priority>0.6</priority></url>
+  <url><loc>https://nordagent.dk/systemer/bilagsrykker/</loc><lastmod>2026-12-07</lastmod><priority>0.6</priority></url>
+  <url><loc>https://nordagent.dk/systemer/rapportering/</loc><lastmod>2026-12-07</lastmod><priority>0.6</priority></url>
+  <url><loc>https://nordagent.dk/systemer/kundeonboarding/</loc><lastmod>2026-12-07</lastmod><priority>0.6</priority></url>
+  <url><loc>https://nordagent.dk/systemer/tilbud/</loc><lastmod>2026-12-07</lastmod><priority>0.6</priority></url>
+  <url><loc>https://nordagent.dk/systemer/rekruttering/</loc><lastmod>2026-12-07</lastmod><priority>0.6</priority></url>
 </urlset>
