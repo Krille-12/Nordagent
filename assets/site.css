@@ -644,3 +644,35 @@ footer li.plain{min-height:36px;display:flex;align-items:center}
 
 /* lange danske ord må brydes på smalle skærme */
 @media (max-width:480px){h1,h2,h3{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}}
+
+/* ───────── Revision 7. december 2026 ───────── */
+.h-sm{font-size:clamp(1.3rem,2vw,1.55rem);margin-bottom:12px}
+@media (min-width:981px){.steps{grid-template-columns:repeat(var(--n,5),minmax(0,1fr))}}
+.cards.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cards.two .card{padding:28px 28px 24px}
+.cards.two .card h3{font-size:1.6rem}
+.cards.two .card p{font-size:16.5px}
+@media (max-width:600px){.cards.two{grid-template-columns:minmax(0,1fr)}}
+.also{display:grid;border-top:1px solid #DDD2C4}
+.also div{display:grid;grid-template-columns:minmax(0,.5fr) minmax(0,1.5fr);gap:clamp(12px,3vw,40px);padding:16px 0;border-bottom:1px solid #DDD2C4;align-items:baseline}
+.also dt{font-family:var(--serif);font-size:1.25rem;line-height:1.25}
+.also dd{color:var(--ink-2)}
+@media (max-width:600px){.also div{grid-template-columns:minmax(0,1fr);gap:4px}}
+.why{display:grid;border-top:1px solid var(--line)}
+.tone .why{border-color:#DDD2C4}
+.why div{padding:18px 0;border-bottom:1px solid var(--line);display:grid;gap:6px}
+.tone .why div{border-color:#DDD2C4}
+.why dt{font-family:var(--serif);font-size:1.3rem;line-height:1.25}
+.why dd{color:var(--ink-2)}
+.why dd a{color:var(--accent-ink)}
+.plist{list-style:none;display:grid}
+.plist li{padding:11px 0;border-top:1px solid var(--line);line-height:1.45}
+.plist li:first-child{border-top:0;padding-top:0}
+.aside{margin-top:22px;color:var(--ink-2);max-width:70ch}
+.aside a{color:var(--accent-ink);font-weight:600}
+.statement{font-family:var(--serif);font-size:clamp(1.35rem,2.4vw,1.9rem);line-height:1.3;max-width:34ch;letter-spacing:-.01em}
+.statement a{display:block;margin-top:16px;font-family:var(--sans);font-size:15px;font-weight:600;letter-spacing:0;color:var(--accent-ink)}
+.mv{align-items:start}
+.crumbs span:last-child{color:var(--ink-2)}
+footer .fcols>div{min-width:0}
+footer li a{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:anywhere}

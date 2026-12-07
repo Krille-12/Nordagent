@@ -1,28 +1,57 @@
 ---
 titel: Systemer · AI-agenter og automatisering fra Nordagent
-beskrivelse: Katalog over de AI-systemer, Nordagent bygger til danske virksomheder: leadgenerering, fakturabehandling, kundeonboarding, rekruttering og flere. Standard eller skræddersyet.
+beskrivelse: De AI-systemer, Nordagent bygger til danske virksomheder: leadgenerering, fakturabehandling, kundeonboarding og rekruttering. Standard eller skræddersyet.
 sti: /systemer/
 menu: systemer
 prioritet: 0.9
 ---
 <section class="phero" aria-labelledby="h1">
   <div class="wrap">
-    <span class="eyebrow">Systemkatalog</span>
     <h1 id="h1">Systemer, vi kan bygge til jer</h1>
-    <p class="lead">Her er nogle af de systemer, vi bygger. Hvert system kan sættes hurtigt op i en standardudgave eller skræddersys til den måde, I arbejder på. Kan I ikke finde det, I leder efter, så spørg os.</p>
-    <nav class="areanav" aria-label="Områder">{{OMRAADE_NAV}}</nav>
+    <p class="lead">Her er fire systemer, vi kan sætte op hos jer. Længere nede står flere, vi også bygger. Kan I ikke finde det, I leder efter, så spørg os.</p>
   </div>
 </section>
 
 <section aria-label="Katalog">
   <div class="wrap">
-{{KATALOG}}
-    <div class="band on-dark" data-rv>
-      <div>
-        <h2 style="font-size:clamp(1.4rem,2.3vw,1.8rem)">Har I en opgave, der ikke står her?</h2>
-        <p>Listen er eksempler. Fortæl os om opgaven, så vurderer vi, om vi kan bygge et system til den.</p>
-      </div>
-      <a class="btn btn-light" href="/kontakt/?emne=Et%20skr%C3%A6ddersyet%20system"><span>Få et system skræddersyet</span><svg class="arr" width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    {{KATALOG}}
+  </div>
+</section>
+
+<section class="tone" aria-labelledby="h-also">
+  <div class="wrap">
+    <div class="head" data-rv>
+      <h2 id="h-also">Det kan vi også bygge</h2>
+      <p class="intro muted">Disse systemer bygger vi fra bunden sammen med jer.</p>
+    </div>
+    {{OGSAA}}
+    <div class="actions-row" data-rv>
+      <a class="btn btn-primary" href="/kontakt/?emne=Et%20skr%C3%A6ddersyet%20system"><span>Fortæl os om jeres opgave</span><svg class="arr" width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<section id="saadan" aria-labelledby="h-saadan">
+  <div class="wrap">
+    <div class="head" data-rv>
+      <h2 id="h-saadan">Standard eller skræddersyet</h2>
+      <p class="intro muted">I vælger selv, hvor meget systemet skal tilpasses, og hvor det skal køre.</p>
+    </div>
+    <div class="split" data-rv="list">
+      <article class="panel">
+        <h3>Hvor meget det tilpasses</h3>
+        <ul class="opts">
+          <li><b>Standard</b><span>Vi sætter systemet op, som det er beskrevet her, og kobler det til jeres værktøjer.</span></li>
+          <li><b>Skræddersyet</b><span>Vi bygger systemet efter den måde, I arbejder på, eller bygger et helt nyt til jeres opgave.</span></li>
+        </ul>
+      </article>
+      <article class="panel">
+        <h3>Hvor det kører</h3>
+        <ul class="opts">
+          <li><b>Hos Nordagent</b><span>Vi bygger og driver systemet på vores egne servere i EU. Det giver den løsning, der passer bedst til jeres virksomhed.</span></li>
+          <li><b>I jeres egne værktøjer</b><span>Vi bygger det i det miljø, I allerede har, fx Microsoft 365 eller Google Workspace.</span></li>
+        </ul>
+      </article>
     </div>
   </div>
 </section>
@@ -30,7 +59,7 @@ prioritet: 0.9
 <section id="demo" class="demo on-dark" aria-labelledby="h-demo">
   <div class="wrap">
     <div class="head" data-rv>
-      <h2 id="h-demo">Se, hvordan en AI-agent arbejder.</h2>
+      <h2 id="h-demo">Se, hvordan en AI-agent arbejder</h2>
       <p class="intro">Vælg en opgave, og tryk start. Så udfører AI-agenten den, mens I ser med.</p>
     </div>
     <div data-rv>

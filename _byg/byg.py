@@ -23,7 +23,7 @@ from pathlib import Path
 ROD = Path(__file__).resolve().parent.parent
 BYG = ROD / "_byg"
 sys.path.insert(0, str(BYG))
-from systemer import OMRAADER, SYSTEMER  # noqa: E402
+from systemer import OGSAA, SYSTEMER  # noqa: E402
 
 DOMAENE = "https://nordagent.dk"
 I_DAG = date.today().isoformat()
@@ -150,7 +150,7 @@ def header(aktiv):
 
 
 def footer():
-    omr = "\n".join(f'          <li><a href="/systemer/#{o["id"]}">{e(o["navn"])}</a></li>' for o in OMRAADER)
+    omr = "\n".join(f'          <li><a href="/systemer/{x["slug"]}/">{e(x["navn"])}</a></li>' for x in SYSTEMER)
     return f"""</main>
 
 <footer>
@@ -206,38 +206,26 @@ def footer():
 
 
 # ── Systemkortene bruges både på forsiden, katalogsiden og systemsiderne ──
-def kort(s, vis_omraade=True):
-    o = next(x for x in OMRAADER if x["id"] == s["omraade"])
-    area = f'<span class="area">{e(o["navn"])}</span>' if vis_omraade else ""
-    return f"""<li class="card">{area}<h3><a href="/systemer/{s['slug']}/">{e(s['navn'])}</a></h3><p>{e(s['kort'])}</p><span class="more" aria-hidden="true">Se systemet {ikon('arrow',14)}</span></li>"""
+def kort(s):
+    return f"""<li class="card"><span class="area">{e(s['omraade'])}</span><h3><a href="/systemer/{s['slug']}/">{e(s['navn'])}</a></h3><p>{e(s['kort'])}</p><span class="more" aria-hidden="true">Se systemet {ikon('arrow',14)}</span></li>"""
 
 
 def katalog_html():
-    blokke = []
-    for o in OMRAADER:
-        ss = [s for s in SYSTEMER if s["omraade"] == o["id"]]
-        blokke.append(f"""<section class="area-block" id="{o['id']}" aria-labelledby="h-{o['id']}" style="padding-bottom:0">
-  <header><h2 id="h-{o['id']}">{e(o['navn'])}</h2><p>{e(o['tekst'])}</p></header>
-  <ul class="cards" data-rv="list">{''.join(kort(s, False) for s in ss)}</ul>
-</section>""")
-    return "\n".join(blokke)
+    return f'<ul class="cards two" data-rv="list">{"".join(kort(s) for s in SYSTEMER)}</ul>'
 
 
 def udvalg_html():
-    valgt = [next(s for s in SYSTEMER if s["slug"] == slug) for slug in
-             ("leadgenerering", "fakturabehandling", "kundeonboarding", "rekruttering")]
-    return f'<ul class="cards four" data-rv="list">{"".join(kort(s) for s in valgt)}</ul>'
+    return f'<ul class="cards four" data-rv="list">{"".join(kort(s) for s in SYSTEMER)}</ul>'
 
 
-def omraade_nav():
-    return "".join(f'<a href="#{o["id"]}">{e(o["navn"])}</a>' for o in OMRAADER)
+def ogsaa_html():
+    return '<dl class="also" data-rv>' + "".join(f"<div><dt>{e(n)}</dt><dd>{e(t)}</dd></div>" for n, t in OGSAA) + "</dl>"
 
 
 BY = {"in": ("mail", "Kommer ind"), "ai": ("agent", "AI-agenten"), "sys": ("ledger", "Jeres system"), "hum": ("person", "Et menneske")}
 
 
 def systemside(s):
-    o = next(x for x in OMRAADER if x["id"] == s["omraade"])
     trin = []
     for i, (by, titel, tekst) in enumerate(s["trin"], 1):
         ik, lbl = BY[by]
@@ -245,19 +233,15 @@ def systemside(s):
         bycls = "by" if by == "hum" else "by ai"
         trin.append(f'<li{cls}><span class="top"><span class="n" aria-hidden="true">{i}</span><span class="{bycls}">{ikon(ik,14)}{lbl}</span></span><b>{e(titel)}</b><span class="d">{e(tekst)}</span></li>')
     chips = "".join(f'<span class="chip">{e(c)}</span>' for c in s["kobler"])
-    noter = ""
-    if s.get("note"):
-        ps = "".join(f"<p>{x}</p>" for x in s["note"])
-        noter = f'<div class="notebox" data-rv>{ikon("alert",20)}<div>{ps}</div></div>'
+    tilpas = "".join(f"<li>{e(x)}</li>" for x in s["tilpas"])
+    ikke = "".join(f"<li>{e(x)}</li>" for x in s["ikke"])
+    ekstra = f'<p class="aside" data-rv>{s["ekstra"]}</p>' if s.get("ekstra") else ""
     andre = [x for x in SYSTEMER if x["slug"] != s["slug"]]
-    samme = [x for x in andre if x["omraade"] == s["omraade"]]
-    rest = [x for x in andre if x["omraade"] != s["omraade"]]
-    relaterede = (samme + rest)[:3]
     emne = f"/kontakt/?emne={s['navn'].replace(' ', '%20')}"
     krop = f"""
 <section class="phero" aria-labelledby="h1">
   <div class="wrap">
-    <nav class="crumbs" aria-label="Brødkrumme"><a href="/systemer/">Systemer</a><span aria-hidden="true">/</span><a href="/systemer/#{o['id']}">{e(o['navn'])}</a></nav>
+    <nav class="crumbs" aria-label="Brødkrumme"><a href="/systemer/">Systemer</a><span aria-hidden="true">/</span><span>{e(s['omraade'])}</span></nav>
     <h1 id="h1">{e(s['navn'])}</h1>
     <p class="lead">{e(s['kort'])}</p>
     <div class="actions">
@@ -267,44 +251,33 @@ def systemside(s):
   </div>
 </section>
 
-<section aria-labelledby="h-opg">
+<section aria-label="Opgaven og systemet">
   <div class="wrap">
     <div class="head" data-rv>
-      <span class="eyebrow" id="h-opg">Opgaven i dag</span>
+      <h2 class="h-sm">Opgaven i dag</h2>
       <p class="problem">{e(s['problem'])}</p>
     </div>
-    <h2 class="sr">Sådan arbejder systemet</h2>
-    <p class="intro muted" style="margin:0 0 22px">Sådan arbejder systemet, trin for trin. {e(s.get('trin_note','Eksemplet viser en typisk opsætning. Vi tilpasser trinene til jer.'))}</p>
-    <ol class="steps" data-rv="list">{''.join(trin)}</ol>
-    {noter}
+    <h2 class="h-sm" data-rv>Sådan arbejder systemet</h2>
+    <ol class="steps" style="--n:{len(s['trin'])}" data-rv="list">{''.join(trin)}</ol>
+    {ekstra}
   </div>
 </section>
 
-<section class="tone" aria-labelledby="h-saet">
+<section class="tone" aria-label="Tilpasning">
   <div class="wrap">
-    <div class="head" data-rv>
-      <h2 id="h-saet">Sådan kan I få det</h2>
-      <p class="intro muted">I vælger selv, hvor meget det skal tilpasses, og hvor det skal køre.</p>
-    </div>
     <div class="split" data-rv="list">
       <article class="panel">
-        <h3>Standard eller skræddersyet</h3>
-        <ul class="opts">
-          <li><b>Hurtigt i gang</b><span>Vi tager vores grundopsætning af systemet og kobler den til jeres værktøjer.</span></li>
-          <li><b>Skræddersyet</b><span>Vi bygger systemet efter den måde, I arbejder på, og retter det til, indtil det passer.</span></li>
-        </ul>
+        <h2 class="h-sm">Det bestemmer I</h2>
+        <ul class="plist">{tilpas}</ul>
       </article>
       <article class="panel">
-        <h3>Hvor det kører</h3>
-        <ul class="opts">
-          <li><b>Hos Nordagent</b><span>Vi bygger og driver systemet på vores egne servere i EU. Det giver den løsning, der passer bedst til netop jeres virksomhed.</span></li>
-          <li><b>I jeres egne værktøjer</b><span>Vi bygger det i det miljø, I allerede har, fx Microsoft 365 eller Google Workspace.</span></li>
-        </ul>
+        <h2 class="h-sm">Det gør systemet ikke</h2>
+        <ul class="plist">{ikke}</ul>
       </article>
       <article class="panel" style="grid-column:1/-1">
-        <h3>Kan kobles til fx</h3>
-        <div class="sysrow">{chips}<span class="chip">og mange flere</span></div>
-        <p>Bruger I et andet system? Så undersøger vi, hvordan vi kan koble os på det.</p>
+        <h2 class="h-sm">Kobles typisk til</h2>
+        <div class="sysrow">{chips}</div>
+        <p>Bruger I noget andet, undersøger vi, om vi kan koble os på det. Systemet kan køre hos os eller i jeres egne værktøjer. <a href="/systemer/#saadan">Læs om de to muligheder</a></p>
       </article>
     </div>
   </div>
@@ -315,13 +288,13 @@ def systemside(s):
     <div class="band on-dark" data-rv style="margin-top:0">
       <div>
         <h2 id="h-cta" style="font-size:clamp(1.4rem,2.3vw,1.8rem)">Vil I høre mere om {e(s['om'])}?</h2>
-        <p>Fortæl os kort, hvordan opgaven ser ud hos jer. Så svarer vi, om og hvordan systemet kan hjælpe, og I får en pris, før vi går i gang.</p>
+        <p>Fortæl os kort, hvordan opgaven ser ud hos jer. Så svarer vi, om og hvordan systemet kan hjælpe.</p>
       </div>
-      <a class="btn btn-light" href="{emne}"><span>Tag en snak</span>{ikon('arrow')}</a>
+      <a class="btn btn-light" href="{emne}"><span>Skriv til os</span>{ikon('arrow')}</a>
     </div>
     <div style="margin-top:clamp(48px,6vw,80px)">
       <h2 style="font-size:clamp(1.5rem,2.6vw,2rem);margin-bottom:22px">Andre systemer</h2>
-      <ul class="cards" data-rv="list">{''.join(kort(x) for x in relaterede)}</ul>
+      <ul class="cards" data-rv="list">{''.join(kort(x) for x in andre)}</ul>
     </div>
   </div>
 </section>
@@ -354,8 +327,7 @@ def main():
     pladsholdere = {
         "{{KATALOG}}": katalog_html(),
         "{{UDVALG}}": udvalg_html(),
-        "{{OMRAADE_NAV}}": omraade_nav(),
-        "{{ANTAL}}": str(len(SYSTEMER)),
+        "{{OGSAA}}": ogsaa_html(),
     }
     sider = []
     for fil in sorted((BYG / "sider").glob("*.html")):
