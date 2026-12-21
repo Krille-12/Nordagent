@@ -126,8 +126,8 @@ document.documentElement.classList.add('js');
       <ol class="sr">
         <li>En faktura lander i Outlook</li>
         <li>AI-agenten læser fakturaen</li>
-        <li>Den finder leverandør, beløb og fakturadato</li>
-        <li>Den sender oplysningerne til økonomisystemet</li>
+        <li>Den finder fakturalinjerne og foreslår en konto til hver</li>
+        <li>Den sender et konteret udkast til økonomisystemet</li>
         <li>En medarbejder godkender</li>
       </ol>
       <div class="pipe" aria-hidden="true">
@@ -140,23 +140,23 @@ document.documentElement.classList.add('js');
         </div>
         <div class="link on"></div>
         <div class="stn" data-stn="2">
-          <div class="stn-h"><span class="stn-n"><svg width="16" height="16"><use href="#i-agent"/></svg><span>AI-agent</span></span><span class="pill" id="pill-2">3 oplysninger fundet</span></div>
+          <div class="stn-h"><span class="stn-n"><svg width="16" height="16"><use href="#i-agent"/></svg><span>AI-agent</span></span><span class="pill" id="pill-2">3 linjer konteret</span></div>
           <div class="stn-b">
             <div class="wait">Venter på en faktura</div>
             <div class="read">
               <div class="doc" data-from="2">
                 <div class="scan"></div>
                 <div class="doc-h"><span>Faktura</span><small>nr. 2041</small></div>
-                <p data-from="3">Eksempel A/S</p>
-                <i></i>
-                <p data-from="3">4.250,00 kr.</p>
-                <i class="s"></i>
-                <p data-from="3">12.11.2026</p>
+                <div class="doc-from">Eksempel A/S · 12.11.2026</div>
+                <p data-from="3"><span>Kontorartikler</span><span>1.200,00</span></p>
+                <p data-from="3"><span>Softwarelicens</span><span>2.000,00</span></p>
+                <p data-from="3"><span>Fragt</span><span>200,00</span></p>
+                <div class="doc-sum"><span>I alt inkl. moms</span><span>4.250,00</span></div>
               </div>
               <dl class="found">
-                <div class="fd" data-from="3"><dt>Leverandør</dt><dd>Eksempel A/S</dd></div>
-                <div class="fd" data-from="3"><dt>Beløb</dt><dd>4.250,00 kr.</dd></div>
-                <div class="fd" data-from="3"><dt>Dato</dt><dd>12.11.2026</dd></div>
+                <div class="fd" data-from="3"><dt>Kontorartikler</dt><dd>Konto 2800</dd></div>
+                <div class="fd" data-from="3"><dt>Softwarelicens</dt><dd>Konto 2850</dd></div>
+                <div class="fd" data-from="3"><dt>Fragt</dt><dd>Konto 3050</dd></div>
               </dl>
             </div>
           </div>
@@ -167,8 +167,17 @@ document.documentElement.classList.add('js');
           <div class="stn-b">
             <div class="wait">Venter på oplysninger</div>
             <div class="draft-in" data-from="4">
-              <div><div class="t">Udkast til bogføring</div><div class="v">Eksempel A/S · 4.250,00 kr.</div></div>
-              <span class="ok yes" id="stage-ok"><svg width="14" height="14"><use href="#i-check"/></svg><span class="l-done">Godkendt</span><span class="l-wait">Godkend</span></span>
+              <div class="t">Udkast til bogføring · Eksempel A/S</div>
+              <table class="kt">
+                <tr><td>2800</td><td>Kontorartikler</td><td>1.200,00</td></tr>
+                <tr><td>2850</td><td>IT og software</td><td>2.000,00</td></tr>
+                <tr><td>3050</td><td>Fragt</td><td>200,00</td></tr>
+                <tr><td>6900</td><td>Købsmoms</td><td>850,00</td></tr>
+              </table>
+              <div class="kt-f">
+                <div class="v">I alt 4.250,00 kr.</div>
+                <span class="ok yes" id="stage-ok"><svg width="14" height="14"><use href="#i-check"/></svg><span class="l-done">Godkendt</span><span class="l-wait">Godkend</span></span>
+              </div>
             </div>
           </div>
         </div>

@@ -753,3 +753,19 @@ h1 .em,h2 .em{background:linear-gradient(90deg,var(--kobber-lys),var(--kobber-dy
 .legal h1,.legal h2{font-weight:700;color:#fff}
 .cards.four .card h3{font-size:1.18rem;overflow-wrap:anywhere;hyphens:auto;-webkit-hyphens:auto}
 @media (max-width:700px){.hero::before,.phero::before,.cta::before{width:560px;height:560px;left:-260px;bottom:-320px;opacity:.75}.hero::after,.phero::after,.cta::after{width:520px;height:520px;right:-260px;top:-260px}}
+/* Faktura med flere linjer og konti (21. december 2026) */
+.doc p{display:flex;justify-content:space-between;gap:8px;font-variant-numeric:tabular-nums}
+.doc-from{font-size:11px;color:var(--ink-2);margin:-2px 0 2px}
+.doc-sum{display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--dark-line);padding-top:6px;margin-top:2px;font-weight:700;font-variant-numeric:tabular-nums}
+.fd{font-size:12px}
+.fd dd{color:var(--accent);white-space:nowrap}
+.draft-in{display:grid;grid-template-columns:minmax(0,1fr);justify-content:stretch;gap:6px}
+.draft-in .t{font-size:12px}
+.kt{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums}
+.kt td{padding:5px 0;border-top:1px solid var(--dark-line)}
+.kt td:first-child{color:var(--accent);font-weight:600;width:46px}
+.kt td:nth-child(2){color:var(--ink-2)}
+.kt td:last-child{text-align:right;font-weight:600}
+.kt-f{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;border-top:1px solid var(--dark-line);padding-top:8px}
+.kt-f .v{font-size:13.5px;font-weight:700;margin:0}
+.stage.live .doc p:nth-of-type(3){transition-delay:.36s}

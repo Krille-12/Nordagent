@@ -15,13 +15,13 @@ function icon(id,size){const s=document.createElementNS('http://www.w3.org/2000/
 // ── Hero: fakturaen går fra Outlook til økonomisystemet (kun forsiden) ──
 if(document.getElementById('stage')){
 const STAGE_TX={
-  da:{steps:["En faktura lander i Outlook","AI-agenten læser fakturaen","Den finder leverandør, beløb og fakturadato","Den sender oplysningerne til økonomisystemet","En medarbejder godkender"],
+  da:{steps:["En faktura lander i Outlook","AI-agenten læser fakturaen","Den finder fakturalinjerne og foreslår en konto til hver","Den sender et konteret udkast til økonomisystemet","En medarbejder godkender"],
       wait:"Venter på post",done:"Godkendt af en medarbejder",count:"Trin {n} af 5",
-      p1:["Ingen ny post","Ny mail","Læst"],p2:["Venter","Læser","3 oplysninger fundet"],p3:["Venter","Udkast oprettet","Afventer godkendelse","Godkendt"],
+      p1:["Ingen ny post","Ny mail","Læst"],p2:["Venter","Læser","3 linjer konteret"],p3:["Venter","Udkast oprettet","Afventer godkendelse","Godkendt"],
       tog:["Sæt animationen på pause","Afspil animationen"]},
-  en:{steps:["An invoice arrives in Outlook","The AI agent reads the invoice","It finds the supplier, amount and invoice date","It sends the details to the accounting system","An employee approves"],
+  en:{steps:["An invoice arrives in Outlook","The AI agent reads the invoice","It finds the invoice lines and suggests an account for each","It sends a coded draft to the accounting system","An employee approves"],
       wait:"Waiting for mail",done:"Approved by an employee",count:"Step {n} of 5",
-      p1:["No new mail","New email","Read"],p2:["Waiting","Reading","3 details found"],p3:["Waiting","Draft created","Awaiting approval","Approved"],
+      p1:["No new mail","New email","Read"],p2:["Waiting","Reading","3 lines coded"],p3:["Waiting","Draft created","Awaiting approval","Approved"],
       tog:["Pause the animation","Play the animation"]}
 };
 const stage=document.getElementById('stage'), stageStatus=document.getElementById('stage-status'), stageCount=document.getElementById('stage-count'), stageOk=document.getElementById('stage-ok'), stageTog=document.getElementById('stage-toggle');
