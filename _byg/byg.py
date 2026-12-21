@@ -114,9 +114,9 @@ document.documentElement.classList.add('js');
 <meta name="twitter:description" content="{e(beskrivelse)}">
 <meta name="twitter:image" content="{DOMAENE}/logo-transparent.png">
 {ld_html}
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="/assets/fonts/Sora-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/Sora-700.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#0A0F1E">
 <link rel="stylesheet" href="/assets/site.css">
 </head>"""
 
