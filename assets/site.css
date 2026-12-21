@@ -755,10 +755,13 @@ h1 .em,h2 .em{background:linear-gradient(90deg,var(--kobber-lys),var(--kobber-dy
 @media (max-width:700px){.hero::before,.phero::before,.cta::before{width:560px;height:560px;left:-260px;bottom:-320px;opacity:.75}.hero::after,.phero::after,.cta::after{width:520px;height:520px;right:-260px;top:-260px}}
 /* Faktura med flere linjer og konti (21. december 2026) */
 .doc p{display:flex;justify-content:space-between;gap:8px;font-variant-numeric:tabular-nums}
-.doc-from{font-size:11px;color:var(--ink-2);margin:-2px 0 2px}
+.doc-from{font-size:11px;color:var(--ink-2);margin:0 0 4px}
 .doc-sum{display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--dark-line);padding-top:6px;margin-top:2px;font-weight:700;font-variant-numeric:tabular-nums}
-.fd{font-size:12px}
-.fd dd{color:var(--accent);white-space:nowrap}
+.read{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.found{grid-auto-rows:1fr}
+.fd{flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;font-size:11.5px;padding:7px 12px}
+.fd dd{color:var(--accent);font-size:13px;text-align:left;white-space:nowrap}
+.mrow,.doc,.draft-in{padding:12px 14px}
 .draft-in{display:grid;grid-template-columns:minmax(0,1fr);justify-content:stretch;gap:6px}
 .draft-in .t{font-size:12px}
 .kt{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums}
@@ -769,3 +772,4 @@ h1 .em,h2 .em{background:linear-gradient(90deg,var(--kobber-lys),var(--kobber-dy
 .kt-f{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;border-top:1px solid var(--dark-line);padding-top:8px}
 .kt-f .v{font-size:13.5px;font-weight:700;margin:0}
 .stage.live .doc p:nth-of-type(3){transition-delay:.36s}
+@media (max-width:520px){.read{grid-template-columns:minmax(0,1fr)}.found{grid-auto-rows:auto}.fd{flex-direction:row;justify-content:space-between;align-items:center;padding:8px 12px}}
